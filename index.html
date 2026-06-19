@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Daily Check</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-bg">
+
+<header>
+  <h1>DAILY CHECK</h1>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="temperatura.html">Temperatura</a>
+    <a href="tarefas.html">Tarefas</a>
+  </nav>
+</header>
+
+<div class="container-tarefa">
+  <h2>📋 Suas tarefas</h2>
+  <div id="lista"></div>
+</div>
+
+<script>
+function listar() {
+  const lista = document.getElementById("lista");
+  const tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+  lista.innerHTML = "";
+
+  tarefas.forEach(t => {
+    lista.innerHTML += `
+      <div class="card">
+        ${t.imagem ? `<img src="${t.imagem}" alt="imagem">` : ""}
+
+        <h3>${t.nome}</h3>
+        <p>📅 ${t.inicio} até ${t.fim}</p>
+        <p class="descricao">${t.descricao}</p>
+
+        <button onclick="excluir(${t.id})">Excluir</button>
+      </div>
+    `;
+  });
+}
+
+function excluir(id) {
+  let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+  tarefas = tarefas.filter(t => t.id !== id);
+
+  localStorage.setItem("tarefas", JSON.stringify(tarefas));
+
+  listar();
+}
+
+listar();
+</script>
+
+</body>
+</html>

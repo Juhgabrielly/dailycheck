@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Temperatura</title>
+<link rel="stylesheet" href="temp.css">
+</head>
+
+<body class="temp-bg">
+
+<header class="temp">
+  <a href="index.html">Home</a>
+  <a href="temperatura.html">Temperatura</a>
+  <a href="tarefas.html">Tarefas</a>
+</header>
+
+<div class="container">
+
+  <div class="card-clima">
+    <h2>Buscar temperatura</h2>
+
+    <input id="cidade" placeholder="Digite a cidade">
+    <button onclick="buscar()">Buscar</button>
+  
+    <h3 id="resultado"></h3>
+  </div>
+
+</div>
+
+<script>
+async function buscar() {
+  const cidade = document.getElementById("cidade").value;
+
+  if (!cidade) {
+    alert("Digite uma cidade!");
+    return;
+  }
+
+  const apiKey = "6feb4705579b28ac5613da57a9063641";
+
+  try {
+    const res = await fetch(
+      `https://api.openweathermap.org/data/2.5/weather?q=${cidade}&appid=${apiKey}&units=metric&lang=pt_br`
+    );
+
+    const dados = await res.json();
+
+    if (dados.cod !== 200) {
+      document.getElementById("resultado").innerText = "Não foi possivel encontrar a cidade!";
+      return;
+    }
+
+    document.getElementById("resultado").innerHTML = `
+      🌍 Cidade: ${dados.name} <br>
+      🌡️ Temperatura: ${dados.main.temp}°C <br>
+      ☁️ Clima: ${dados.weather[0].description}
+    `;
+
+  } catch (erro) {
+    document.getElementById("resultado").innerText = "Erro ao buscar clima";
+  }
+}
+</script>
+
+</body>
+</html>

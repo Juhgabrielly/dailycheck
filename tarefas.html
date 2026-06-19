@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Tarefas</title>
+<link rel="stylesheet" href="tarefas.css">
+</head>
+
+<body class="task-bg">
+
+<header>
+  <a href="index.html">Home</a>
+  <a href="temperatura.html">Temperatura</a>
+  <a href="tarefas.html">Tarefas</a>
+</header>
+
+<div class="container">
+
+  <div class="card-clima">
+    <h2>📋 Nova tarefa</h2>
+
+    <input id="nome" placeholder="Nome">
+    <input type="date" id="inicio">
+    <input type="date" id="fim">
+    <textarea id="descricao" placeholder="Descrição"></textarea>
+    <input id="imagem" placeholder="URL da imagem">
+
+    <button onclick="salvar()">Salvar</button>
+  </div>
+
+</div>
+
+<script>
+function pegar() {
+  return JSON.parse(localStorage.getItem("tarefas")) || [];
+}
+
+function salvarBanco(tarefas) {
+  localStorage.setItem("tarefas", JSON.stringify(tarefas));
+}
+
+function salvar() {
+  const tarefas = pegar();
+
+  tarefas.push({
+    id: Date.now(),
+    nome: nome.value,
+    inicio: inicio.value,
+    fim: fim.value,
+    descricao: descricao.value,
+    imagem: imagem.value
+  });
+
+  salvarBanco(tarefas);
+
+  alert("Tarefa salva com sucesso!");
+
+  // limpa os campos (melhora UX)
+  nome.value = "";
+  inicio.value = "";
+  fim.value = "";
+  descricao.value = "";
+  imagem.value = "";
+}
+</script>
+
+</body>
+</html>

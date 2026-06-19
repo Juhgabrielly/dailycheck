@@ -1,0 +1,110 @@
+body {
+  font-family: Arial;
+  margin: 0;
+}
+
+header {
+  background: #fab51f;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+}
+
+nav{
+  display: flex;
+  gap: 100px;
+}
+
+header a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  font-size: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.card-clima{
+  background: rgba(255, 255, 255, 0.15);
+  padding: 30px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.card-clima input{
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.card-clima button{
+  width: 50%;
+}
+.container-tarefa h2{
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  font-size: 40px;
+}
+
+input, textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #4facfe;
+  color: white;
+  margin-right: 5px;
+}
+
+.card img {
+  margin-bottom: 10px;
+  height: 180px;
+  object-fit: cover;
+}
+
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+
+.home-bg {
+  background: #FFFACD;
+  min-height: 100vh;
+}
+
+.task-bg {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  min-height: 100vh;
+}

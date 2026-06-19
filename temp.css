@@ -1,0 +1,61 @@
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #FFFACD;
+    min-height: 100vh;
+  }
+  
+  /* HEADER */
+  header {
+    background: #fab51f;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 200px;
+  }
+  
+  header a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    font-size: 20px;
+  }
+  
+  /* CENTRALIZA */
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+  }
+  
+  /* CARD */
+  .card-clima {
+    background: rgb(255, 204, 63);
+    padding: 50px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+  
+  /* INPUT */
+  .card-clima input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+  
+  /* BOTÃO */
+  .card-clima button {
+    width: 50%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #000000;
+    color: white;
+    cursor: pointer;
+  }
